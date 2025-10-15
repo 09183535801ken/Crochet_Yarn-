@@ -1,0 +1,177 @@
+/* Base page styles */
+body {
+  font-family: Arial, sans-serif;
+  background: #FFF2EF;
+  margin: 0;
+  color: #333;
+}
+
+/* Full-width sticky header background */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f1f1; /* subtle separation */
+  padding: 6px 0; /* smaller vertical padding */
+}
+
+/* Centers content and aligns brand left, nav right */
+.header-inner {
+  max-width: 1480px;         /* content width */
+  margin: 0 auto;            /* center the inner container */
+  height: 100px;             /* keep your header height */
+  padding: 0 12px;           /* smaller side padding */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  margin: 0;
+  color: #C31111;
+  font-size: 20px;           /* your chosen size */
+  font-weight: 700;
+}
+
+.brand-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Nav aligns right */
+.header-nav .nav-list {
+  list-style: none;
+  display: flex;
+  gap: 32px;                 /* control spacing between links */
+  margin: 0;
+  padding: 0;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+}
+
+.header-nav a:hover {
+  color: #d4006a;
+}
+
+/* Hamburger hidden on desktop */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Drawer and overlay */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 900;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  background: #ffffff;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease-out;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.drawer-title {
+  font-weight: 700;
+}
+
+.drawer-close {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.drawer-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0;
+}
+
+.drawer-nav li a {
+  display: block;
+  padding: 12px 16px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.drawer-nav li a:hover {
+  background: #fff2ef;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .header-inner {
+    height: auto;
+    padding: 8px 12px; /* smaller on mobile too */
+    gap: 12px;
+    flex-direction: column;   /* stack brand above nav */
+    align-items: flex-start;  /* default left alignment */
+  }
+
+  /* Center the logo/brand on mobile */
+  .brand {
+    align-self: center;      /* center this item horizontally */
+    text-align: center;      /* center inline contents like the img */
+    width: 100%;
+  }
+
+  .brand-logo {
+    display: inline-block;
+  }
+
+  .header-nav .nav-list {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  /* Hide desktop list, show hamburger */
+  .header-nav .nav-list {
+    display: none;
+  }
+  .hamburger {
+    display: inline-block;
+  }
+}
