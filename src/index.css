@@ -1,7 +1,7 @@
 /* Base page styles */
 body {
   font-family: Arial, sans-serif;
-  background: #FFF2EF;
+  background: linear-gradient(to bottom, #FFF2EF 0%, #FFE5E1 50%, #FFD6D1 100%);
   margin: 0;
   color: #333;
 }
@@ -13,21 +13,24 @@ body {
   left: 0;
   z-index: 1000;
   width: 100%;
-  background: #ffffff;
-  border-bottom: 1px solid #f1f1f1; /* subtle separation */
-  padding: 6px 0; /* smaller vertical padding */
+  background: transparent; /* transparent background for floating effect */
+  padding: 20px 20px 0 20px; /* top padding to create floating space */
+  box-sizing: border-box;
 }
 
-/* Centers content and aligns brand left, nav right */
+/* Floating header container with rounded corners and shadow */
 .header-inner {
   max-width: 1480px;         /* content width */
   margin: 0 auto;            /* center the inner container */
-  height: 100px;             /* keep your header height */
-  padding: 0 12px;           /* smaller side padding */
+  min-height: 80px;          /* header height */
+  padding: 0 30px;           /* horizontal padding */
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: #ffffff;       /* white background */
+  border-radius: 16px;       /* rounded corners */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* floating shadow effect */
 }
 
 .brand {
@@ -38,8 +41,8 @@ body {
 }
 
 .brand-logo {
-  width: 90px;
-  height: 90px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: contain;
   vertical-align: middle;
@@ -142,12 +145,17 @@ body {
 
 /* Responsive tweaks */
 @media (max-width: 768px) {
+  .site-header {
+    padding: 15px 15px 0 15px; /* reduced padding on mobile */
+  }
+  
   .header-inner {
-    height: auto;
-    padding: 8px 12px; /* smaller on mobile too */
+    min-height: auto;
+    padding: 15px 20px; /* adjusted padding for mobile */
     gap: 12px;
     flex-direction: column;   /* stack brand above nav */
     align-items: flex-start;  /* default left alignment */
+    border-radius: 12px;      /* slightly smaller radius on mobile */
   }
 
   /* Center the logo/brand on mobile */
@@ -173,5 +181,157 @@ body {
   }
   .hamburger {
     display: inline-block;
+  }
+}
+
+/* Main content section */
+.main-content {
+  background: linear-gradient(to bottom, #FFF2EF 0%, #e6aea6 70%, #ff9082 100%);
+  min-height: 100vh;
+  padding: 40px 0;
+}
+
+.content-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  min-height: calc(100vh - 140px);
+}
+
+.text-content {
+  flex: 1;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: -250px;
+}
+
+.main-heading {
+  margin: 0 0 20px 0;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  color: #8B0000; /* Dark red/maroon color */
+  line-height: 1.1;
+}
+
+.heading-line-1 {
+  display: block;
+  font-size: 3.5rem;
+  margin-bottom: 0;
+}
+
+.heading-line-2 {
+  display: block;
+  font-size: 3.5rem;
+  margin-top: 0;
+}
+
+.description {
+  font-size: 1.5rem;
+  color: #333;
+  margin: 0 0 30px 0;
+  line-height: 1.5;
+  max-width: 630px;
+  
+}
+
+.cta-button {
+  background: #df3750; /* Light pink background */
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+}
+
+.cta-button:hover {
+  background: #FFA0B4; /* Slightly darker pink on hover */
+}
+
+.image-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Floating animation keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.bouquet-image {
+  max-width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  animation: float 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Responsive design for main content */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+    gap: 50px;
+    text-align: center;
+    padding: 40px 20px;
+    min-height: auto;
+  }
+  
+  .text-content {
+    max-width: 100%;
+    align-items: center; /* center children like the button on mobile */
+  }
+  
+  .bouquet-image {
+    max-height: 400px;
+  }
+  
+  .heading-line-1,
+  .heading-line-2 {
+    font-size: 2.5rem;
+  }
+  
+  .description {
+    max-width: 100%;
+    font-size: 1.2rem;
+  }
+
+  /* Center the CTA button on small screens */
+  .cta-button {
+    align-self: center;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+  .heading-line-1,
+  .heading-line-2 {
+    font-size: 1.8rem;
+  }
+  
+  .description {
+    font-size: 1rem;
+  }
+  
+  .cta-button {
+    font-size: 1rem;
+    padding: 12px 24px;
   }
 }
